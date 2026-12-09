@@ -1,7 +1,7 @@
-"""E2E de `examples/integracion/`: la app anfitriona contra ChatIApp con la demo (en memoria).
+"""E2E de `examples/integracion/`: la app anfitriona contra ChatWithData con la demo (en memoria).
 
 El navegador de cada usuario es un `TestClient` de la app anfitriona; su servidor habla con
-ChatIApp por un transporte que reenvía las peticiones a la aplicación en proceso.
+ChatWithData por un transporte que reenvía las peticiones a la aplicación en proceso.
 """
 
 import importlib.util
@@ -34,7 +34,7 @@ from ..integrations.test_embed_sessions import (  # noqa: F401 (fixtures de pyte
 )
 
 EXAMPLE = Path(__file__).parents[3] / "examples" / "integracion" / "app.py"
-CHATIAPP = "http://chatiapp.test"
+CHATWITHDATA = "http://chatwithdata.test"
 HostApp = tuple[Callable[[str], TestClient], str]
 
 
@@ -46,12 +46,12 @@ def _load() -> ModuleType:
     return module
 
 
-def _bridge(chatiapp: TestClient) -> httpx.MockTransport:
-    """Transporte que entrega las llamadas servidor a servidor a ChatIApp en proceso."""
+def _bridge(chatwithdata: TestClient) -> httpx.MockTransport:
+    """Transporte que entrega las llamadas servidor a servidor a ChatWithData en proceso."""
 
     def handler(request: httpx.Request) -> httpx.Response:
         headers = {k: v for k, v in request.headers.items() if k not in ("host", "content-length")}
-        r = chatiapp.request(
+        r = chatwithdata.request(
             request.method, request.url.path, content=request.content, headers=headers
         )
         return httpx.Response(
@@ -70,8 +70,8 @@ def host_app(
     module = _load()
     _, secret = _key(session, allowed_roles=["gerente_sucursal"])
     settings = module.Settings(
-        chatiapp_url=CHATIAPP,
-        public_url=CHATIAPP,
+        chatwithdata_url=CHATWITHDATA,
+        public_url=CHATWITHDATA,
         api_key=secret,
         datasource="ventas",
         origin=ORIGIN,
@@ -92,8 +92,8 @@ def host_app(
     return browser, secret
 
 
-def _preguntar(chatiapp: TestClient, token: str) -> Any:
-    response = chatiapp.post(
+def _preguntar(chatwithdata: TestClient, token: str) -> Any:
+    response = chatwithdata.post(
         f"{API_PREFIX}/chat/stream",
         json={"datasource_id": "ventas", "message": "ventas por sucursal"},
         headers=_auth(token),
@@ -105,8 +105,8 @@ def _preguntar(chatiapp: TestClient, token: str) -> Any:
 def test_la_pagina_embebe_el_widget_y_pide_el_token_a_su_backend(host_app: HostApp) -> None:
     browser, _ = host_app
     pagina = browser("ana").get("/").text
-    assert f"{CHATIAPP}/embed/v1/chatiapp.js" in pagina
-    assert "<chatiapp-chat" in pagina and "/chatiapp-token" in pagina
+    assert f"{CHATWITHDATA}/embed/v1/chatwithdata.js" in pagina
+    assert "<chatwithdata-chat" in pagina and "/chatwithdata-token" in pagina
 
 
 def test_sin_sesion_no_hay_token_ni_chat(host_app: HostApp) -> None:
@@ -114,8 +114,8 @@ def test_sin_sesion_no_hay_token_ni_chat(host_app: HostApp) -> None:
     anonimo = browser("ana")
     anonimo.post("/logout")
     anonimo.cookies.clear()
-    assert anonimo.post("/chatiapp-token").status_code == 401
-    assert "<chatiapp-chat" not in anonimo.get("/").text
+    assert anonimo.post("/chatwithdata-token").status_code == 401
+    assert "<chatwithdata-chat" not in anonimo.get("/").text
 
 
 def test_dos_usuarios_de_sucursales_distintas_ven_resultados_distintos(
@@ -125,7 +125,7 @@ def test_dos_usuarios_de_sucursales_distintas_ven_resultados_distintos(
     browser, _ = host_app
     vistos: dict[str, Sse] = {}
     for usuario in ("ana", "bruno"):
-        token = browser(usuario).post("/chatiapp-token").json()["token"]
+        token = browser(usuario).post("/chatwithdata-token").json()["token"]
         vistos[usuario] = Sse(_preguntar(client, token).text)
 
     filas = {u: sse.first("result")["rows"] for u, sse in vistos.items()}
@@ -143,7 +143,7 @@ def test_la_api_key_no_aparece_en_ningun_recurso_que_recibe_el_navegador(
     browser, secret = host_app
     ana = browser("ana")
     pagina = ana.get("/")
-    emision = ana.post("/chatiapp-token")
+    emision = ana.post("/chatwithdata-token")
     stream = _preguntar(client, emision.json()["token"])
     respuestas = [(r.text, dict(r.headers)) for r in (pagina, emision, stream)]
     recibido = str([*respuestas, dict(ana.cookies)])
@@ -154,12 +154,12 @@ def test_la_api_key_no_aparece_en_ningun_recurso_que_recibe_el_navegador(
     assert parsed[1] not in recibido
 
 
-def test_un_rechazo_de_chatiapp_no_se_reenvia_al_navegador(
+def test_un_rechazo_de_chatwithdata_no_se_reenvia_al_navegador(
     host_app: HostApp,
     session: Session,  # noqa: F811
 ) -> None:
     browser, secret = host_app
     revoke_api_key(session, session.scalars(select(ApiKey)).one().id)
-    respuesta = browser("ana").post("/chatiapp-token")
+    respuesta = browser("ana").post("/chatwithdata-token")
     assert respuesta.status_code == 502
     assert secret not in respuesta.text

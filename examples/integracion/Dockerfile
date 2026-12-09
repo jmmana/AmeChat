@@ -1,4 +1,4 @@
-# App anfitriona de ejemplo (no es parte de la imagen de ChatIApp).
+# App anfitriona de ejemplo (no es parte de la imagen de ChatWithData).
 FROM python:3.12-slim
 WORKDIR /srv
 COPY requirements.txt ./

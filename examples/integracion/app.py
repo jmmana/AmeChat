@@ -1,7 +1,7 @@
-"""App anfitriona de ejemplo: integra el chat de ChatIApp (docs/INTEGRACION.md).
+"""App anfitriona de ejemplo: integra el chat de ChatWithData (docs/INTEGRACION.md).
 
-Tiene su propio login de prueba, el endpoint `POST /chatiapp-token` y una página con
-`<chatiapp-chat>`. La API key vive solo en este servidor: el navegador recibe únicamente la
+Tiene su propio login de prueba, el endpoint `POST /chatwithdata-token` y una página con
+`<chatwithdata-chat>`. La API key vive solo en este servidor: el navegador recibe únicamente la
 página, el script del widget y un token de sesión de 15 minutos.
 
     uvicorn app:app --port 8000
@@ -24,7 +24,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 COOKIE = "anfitriona_sesion"
 ROLE = "gerente_sucursal"  # rol del modelo semántico de la demo; la key lo fija además
 
-# Usuarios de prueba de ESTA app (no son usuarios de ChatIApp). Cada uno ve sus sucursales.
+# Usuarios de prueba de ESTA app (no son usuarios de ChatWithData). Cada uno ve sus sucursales.
 USERS: dict[str, dict[str, Any]] = {
     "ana": {"password": "clave-ana-1234", "name": "Ana", "branch_ids": [1]},
     "bruno": {"password": "clave-bruno-1234", "name": "Bruno", "branch_ids": [2]},
@@ -33,8 +33,8 @@ USERS: dict[str, dict[str, Any]] = {
 
 @dataclass(frozen=True)
 class Settings:
-    chatiapp_url: str  # cómo llega ESTE servidor a ChatIApp (red interna)
-    public_url: str  # cómo llega el NAVEGADOR a ChatIApp
+    chatwithdata_url: str  # cómo llega ESTE servidor a ChatWithData (red interna)
+    public_url: str  # cómo llega el NAVEGADOR a ChatWithData
     api_key: str
     datasource: str  # UUID o id de la fuente
     origin: str  # origen desde el que el navegador abre esta app
@@ -50,12 +50,12 @@ def _read(env: str, default: str = "") -> str:
 
 
 def settings_from_env() -> Settings:
-    chatiapp_url = os.environ.get("CHATIAPP_URL", "http://localhost:8080").rstrip("/")
+    chatwithdata_url = os.environ.get("CHATWITHDATA_URL", "http://localhost:8080").rstrip("/")
     return Settings(
-        chatiapp_url=chatiapp_url,
-        public_url=os.environ.get("CHATIAPP_PUBLIC_URL", chatiapp_url).rstrip("/"),
-        api_key=_read("CHATIAPP_API_KEY"),
-        datasource=_read("CHATIAPP_DATASOURCE", "ventas"),
+        chatwithdata_url=chatwithdata_url,
+        public_url=os.environ.get("CHATWITHDATA_PUBLIC_URL", chatwithdata_url).rstrip("/"),
+        api_key=_read("CHATWITHDATA_API_KEY"),
+        datasource=_read("CHATWITHDATA_DATASOURCE", "ventas"),
         origin=os.environ.get("HOST_ORIGIN", "http://localhost:8000"),
         secret=os.environ.get("HOST_SECRET", Settings.secret),
     )
@@ -96,18 +96,18 @@ LOGIN_PAGE = """<!doctype html>
 
 CHAT_PAGE = """<!doctype html>
 <html lang="es"><meta charset="utf-8"><title>Portal de ejemplo</title>
-<script src="{public_url}/embed/v1/chatiapp.js" defer></script>
+<script src="{public_url}/embed/v1/chatwithdata.js" defer></script>
 <body style="font-family:system-ui;max-width:56rem;margin:2rem auto">
 <header style="display:flex;justify-content:space-between;align-items:center">
   <h1>Hola, {name}</h1>
   <form method="post" action="/logout"><button>Salir</button></form>
 </header>
 <p>Tus sucursales: {branches}. El chat solo responde con los datos de ellas.</p>
-<chatiapp-chat id="chat" base-url="{public_url}" lang="es" theme="auto" show-sql="true"
-  style="display:block;height:32rem"></chatiapp-chat>
+<chatwithdata-chat id="chat" base-url="{public_url}" lang="es" theme="auto" show-sql="true"
+  style="display:block;height:32rem"></chatwithdata-chat>
 <script>
   document.getElementById("chat").getToken = async () => {{
-    const r = await fetch("/chatiapp-token", {{ method: "POST", credentials: "include" }});
+    const r = await fetch("/chatwithdata-token", {{ method: "POST", credentials: "include" }});
     if (!r.ok) throw new Error("No se pudo obtener el token del chat");
     return (await r.json()).token;
   }};
@@ -115,7 +115,7 @@ CHAT_PAGE = """<!doctype html>
 
 
 def create_app(settings: Settings, transport: httpx.BaseTransport | None = None) -> FastAPI:
-    """`transport` permite probar sin red (las pruebas lo conectan a ChatIApp en memoria)."""
+    """`transport` permite probar sin red (las pruebas lo conectan a ChatWithData en memoria)."""
     app = FastAPI(title="App anfitriona de ejemplo", docs_url=None, redoc_url=None)
 
     def current_user(request: Request) -> str | None:
@@ -155,8 +155,8 @@ def create_app(settings: Settings, transport: httpx.BaseTransport | None = None)
         response.delete_cookie(COOKIE)
         return response
 
-    @app.post("/chatiapp-token")
-    def chatiapp_token(request: Request) -> dict[str, str]:
+    @app.post("/chatwithdata-token")
+    def chatwithdata_token(request: Request) -> dict[str, str]:
         """Cambia la API key por un token de sesión del usuario que tiene sesión AQUÍ."""
         username = current_user(request)
         if username is None:
@@ -164,7 +164,7 @@ def create_app(settings: Settings, transport: httpx.BaseTransport | None = None)
         with httpx.Client(transport=transport, timeout=30) as client:
             try:
                 r = client.post(
-                    f"{settings.chatiapp_url}/api/v1/embed/sessions",
+                    f"{settings.chatwithdata_url}/api/v1/embed/sessions",
                     headers={"Authorization": f"Bearer {settings.api_key}"},
                     json={
                         "datasource": settings.datasource,
@@ -177,10 +177,10 @@ def create_app(settings: Settings, transport: httpx.BaseTransport | None = None)
                     },
                 )
             except httpx.HTTPError as exc:
-                raise HTTPException(502, "ChatIApp no responde.") from exc
+                raise HTTPException(502, "ChatWithData no responde.") from exc
         if r.status_code != 200:
             # Sin reenviar el cuerpo: es un detalle del servidor, no del navegador.
-            raise HTTPException(502, f"ChatIApp rechazó la sesión ({r.status_code}).")
+            raise HTTPException(502, f"ChatWithData rechazó la sesión ({r.status_code}).")
         return {"token": str(r.json()["token"])}
 
     return app
