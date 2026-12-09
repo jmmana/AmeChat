@@ -200,7 +200,7 @@ export interface DatasourceUpdate {
 }
 
 export interface DiagramCreate {
-  layout?: Layout;
+  layout?: Layout | null;
   name: string;
   tables?: Array<string>;
 }

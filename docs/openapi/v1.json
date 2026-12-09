@@ -1489,11 +1489,14 @@
         "additionalProperties": false,
         "properties": {
           "layout": {
-            "$ref": "#/components/schemas/Layout",
-            "default": {
-              "positions": {},
-              "view": {}
-            }
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Layout"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "name": {
             "maxLength": 255,

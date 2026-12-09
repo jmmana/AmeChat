@@ -294,7 +294,7 @@ class Layout(BaseModel):
 class DiagramCreate(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
-    layout: Layout = Field(default_factory=lambda: {"positions": {}, "view": {}})
+    layout: Layout | None = None
     name: str
     tables: list[str] = Field(default_factory=lambda: [])
 

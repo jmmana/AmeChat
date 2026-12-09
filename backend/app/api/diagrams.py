@@ -54,7 +54,7 @@ class DiagramCreate(BaseModel):
 
     name: Name
     tables: TableList = []
-    layout: Layout = Layout()
+    layout: Layout | None = None
 
 
 class DiagramUpdate(BaseModel):
@@ -250,7 +250,7 @@ def create_diagram(
         datasource_id=datasource_id,
         name=body.name,
         tables=list(dict.fromkeys(body.tables)),
-        layout=body.layout.model_dump(),
+        layout=(body.layout or Layout()).model_dump(),
         created_by=user.id,
     )
     row.updated_at = row.created_at = _now()
