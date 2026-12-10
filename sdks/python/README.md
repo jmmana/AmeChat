@@ -25,7 +25,9 @@ from askyourdata import AskYourData, EndUser
 client = AskYourData(base_url="http://localhost:8080", api_key=os.environ["ASKYOURDATA_API_KEY"])
 user = EndUser(id="u-123", role="gerente_sucursal", attributes={"sucursales": [1, 2]})
 
-turn = client.chat("How much did I sell this month?", datasource=os.environ["ASKYOURDATA_DATASOURCE"], user=user)
+turn = client.chat(
+    "How much did I sell this month?", datasource=os.environ["ASKYOURDATA_DATASOURCE"], user=user
+)
 print(turn.status, turn.answer, turn.sql.sql)
 ```
 
@@ -33,7 +35,7 @@ print(turn.status, turn.answer, turn.sql.sql)
 
 ```python
 if turn.needs_clarification:
-    print(turn.clarification)   # the question and its options
+    print(turn.clarification)  # the question and its options
     turn = client.chat("This month", conversation_id=turn.conversation_id, user=user)
 ```
 
@@ -42,7 +44,9 @@ if turn.needs_clarification:
 `chat_stream` yields typed events as the agent reasons: `turn.started`, `step`, `reasoning`, `clarification`, `sql`, `result`, `answer.delta`, `answer`, `error` and `turn.completed`.
 
 ```python
-for event in client.chat_stream("How much did I sell this month?", datasource=os.environ["ASKYOURDATA_DATASOURCE"], user=user):
+for event in client.chat_stream(
+    "How much did I sell this month?", datasource=os.environ["ASKYOURDATA_DATASOURCE"], user=user
+):
     if event.type == "answer.delta":
         print(event.data.text, end="")
     elif event.type == "sql":
@@ -61,7 +65,7 @@ from askyourdata import AskYourDataError
 try:
     client.chat("How much did I sell?", datasource="...", user=EndUser(id="u-1", role="root"))
 except AskYourDataError as err:
-    print(err.status_code, err.code, err.message)   # 403 role_not_allowed ...
+    print(err.status_code, err.code, err.message)  # 403 role_not_allowed ...
 ```
 
 | Status | `code` | Meaning |
@@ -92,7 +96,7 @@ From your backend, never from the browser:
 session = client.create_embed_session(
     datasource=os.environ["ASKYOURDATA_DATASOURCE"], origin="https://portal.example.com", user=user
 )
-return {"token": session.token}   # session.expires_at: 15 minutes by default
+return {"token": session.token}  # session.expires_at: 15 minutes by default
 ```
 
 Hand only the token to the `<askyourdata-chat>` widget. The key needs the `embed` scope and the origin must be in its allowed origins.
