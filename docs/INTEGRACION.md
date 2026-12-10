@@ -2,7 +2,7 @@
 
 AskYourData se distribuye como contenedores que corren en **tu** infraestructura. Puedes usar la aplicación completa, o integrarla dentro de tu propio producto: tu backend le hace preguntas por API, o tu frontend muestra el chat embebido, con tu marca y tus usuarios.
 
-> Estado: **disponible desde la v0.1.0**; los SDKs están en beta (`0.1.0b1` en PyPI, `0.1.0-beta.1` en npm y NuGet). Este documento es el contrato de la épica de integración (hito M3). Decisión de fondo: [ADR 0007](adr/0007-api-keys-y-tokens-de-sesion.md).
+> Estado: **disponible desde la v0.1.0**; los SDKs están en beta (PyPI, npm y NuGet, con la misma versión). Este documento es el contrato de la épica de integración (hito M3). Decisión de fondo: [ADR 0007](adr/0007-api-keys-y-tokens-de-sesion.md).
 
 ## Tres formas de usarlo
 

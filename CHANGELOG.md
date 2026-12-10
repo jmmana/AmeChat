@@ -8,7 +8,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); l
 
 - SDKs oficiales `askyourdata` (Python) y `@askyourdata/client` (TypeScript) en `sdks/`: modelos generados desde `docs/openapi/v1.json`, chat con aclaraciones, streaming SSE tipado y emisión de tokens de sesión del chat embebido.
 - App anfitriona de ejemplo en `examples/integracion/` (login de prueba, `/askyourdata-token` y `<askyourdata-chat>`), con el perfil `integracion` de Compose y una prueba E2E de filtros por sucursal y de que la API key no llega al navegador.
-- SDK de .NET (`AskYourData`, `net8.0`) en `sdks/dotnet/`, y publicación de los tres SDKs en beta con la misma versión y Trusted Publishing: `askyourdata` `0.1.0b1` en PyPI y `@askyourdata/client` y `AskYourData` `0.1.0-beta.1` en npm y NuGet (`.github/workflows/publish-sdks.yml`, tags `sdk-v*`).
+- SDK de .NET (`AskYourData`, `net8.0`) en `sdks/dotnet/`, y publicación de los tres SDKs en beta con la misma versión y Trusted Publishing; las primeras betas son `askyourdata` `0.1.0b1` en PyPI y `@askyourdata/client` y `AskYourData` `0.1.0-beta.1` en npm y NuGet (`.github/workflows/publish-sdks.yml`, tags `sdk-v*`).
 
 ### Cambiado
 

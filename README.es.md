@@ -34,7 +34,7 @@ AskYourData es un chat de IA que **razona tu pregunta, te pide lo que falta y es
 </div>
 
 > [!NOTE]
-> **La v0.1.0 está publicada; los SDKs están en beta.** La app es usable de punta a punta ([Estado del proyecto](#estado-del-proyecto)). Los tres SDKs salieron hoy como `0.1.0b1` / `0.1.0-beta.1`. La imagen de Docker con el nombre nuevo, `ghcr.io/jmmana/askyourdata`, aparece con la próxima versión `v*`; mientras tanto, constrúyela desde este repositorio ([inicio rápido](#pruébalo-en-60-segundos)).
+> **La v0.1.0 está publicada; los SDKs están en beta.** La app es usable de punta a punta ([Estado del proyecto](#estado-del-proyecto)). Los tres SDKs salieron por primera vez el 2026-12-10 como `0.1.0b1` / `0.1.0-beta.1`; los registros muestran la última beta. La imagen de Docker con el nombre nuevo, `ghcr.io/jmmana/askyourdata`, aparece con la próxima versión `v*`; mientras tanto, constrúyela desde este repositorio ([inicio rápido](#pruébalo-en-60-segundos)).
 
 ## Por qué existe
 
@@ -251,7 +251,7 @@ Tu backend dice en nombre de qué usuario se pregunta (`id`, `role`, `attributes
 <askyourdata-chat base-url="https://askyourdata.tuempresa.com" lang="es" theme="auto"></askyourdata-chat>
 ```
 
-**SDKs oficiales**, los tres publicados hoy en beta con la misma versión: `0.1.0b1` en PyPI y `0.1.0-beta.1` en npm y NuGet. Cada ejemplo de abajo se ejecutó contra una instancia local con una API key real. `datasource` es el id de la fuente de datos. Cada README tiene más: instalación, errores, autenticación y compatibilidad (en inglés).
+**SDKs oficiales**, los tres en beta y publicados juntos con la misma versión (las primeras betas, del 2026-12-10, fueron `0.1.0b1` en PyPI y `0.1.0-beta.1` en npm y NuGet). Cada ejemplo de abajo se ejecutó contra una instancia local con una API key real. `datasource` es el id de la fuente de datos. Cada README tiene más: instalación, errores, autenticación y compatibilidad (en inglés).
 
 <table>
 <tr><th>Python <a href="sdks/python/README.md">(guía)</a></th></tr>

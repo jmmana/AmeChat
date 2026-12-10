@@ -2,7 +2,7 @@
 
 Official Python client for [AskYourData](https://github.com/jmmana/AskYourData), for your backend: chat, typed SSE streaming and session tokens for the embedded chat.
 
-> **Beta.** `0.1.0b1` is a prerelease: the API can change before `0.1.0`. Also available for [TypeScript](https://www.npmjs.com/package/@askyourdata/client) and [.NET](https://www.nuget.org/packages/AskYourData).
+> **Beta.** This is a prerelease: the API can change before `0.1.0`. Also available for [TypeScript](https://www.npmjs.com/package/@askyourdata/client) and [.NET](https://www.nuget.org/packages/AskYourData).
 
 ## Install
 

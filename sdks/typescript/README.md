@@ -2,7 +2,7 @@
 
 Official TypeScript client for [AskYourData](https://github.com/jmmana/AskYourData), for your backend (Node 18 or newer): chat, typed SSE streaming and session tokens for the embedded chat. ESM only, no dependencies.
 
-> **Beta.** `0.1.0-beta.1` is a prerelease: the API can change before `0.1.0`. Also available for [Python](https://pypi.org/project/askyourdata/) and [.NET](https://www.nuget.org/packages/AskYourData).
+> **Beta.** This is a prerelease: the API can change before `0.1.0`. Also available for [Python](https://pypi.org/project/askyourdata/) and [.NET](https://www.nuget.org/packages/AskYourData).
 
 ## Install
 

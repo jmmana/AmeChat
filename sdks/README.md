@@ -1,8 +1,8 @@
 # SDKs de AskYourData
 
-Clientes oficiales para tu backend, publicados el 2026-12-10 en beta con la misma versión y con Trusted Publishing.
+Clientes oficiales para tu backend, en beta, publicados juntos con la misma versión y con Trusted Publishing. Las primeras betas salieron el 2026-12-10; cada registro muestra la última.
 
-| Paquete | Versión | Carpeta | Registro | Guía |
+| Paquete | Primera beta | Carpeta | Registro | Guía |
 |---|---|---|---|---|
 | `askyourdata` | `0.1.0b1` | [`python/`](python/) | [PyPI](https://pypi.org/project/askyourdata/) | [README](python/README.md) |
 | `@askyourdata/client` | `0.1.0-beta.1` | [`typescript/`](typescript/) | [npm](https://www.npmjs.com/package/@askyourdata/client) | [README](typescript/README.md) |

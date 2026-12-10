@@ -34,7 +34,7 @@ AskYourData is an AI chat that **reasons about your question, asks for what is m
 </div>
 
 > [!NOTE]
-> **v0.1.0 is released; the SDKs are in beta.** The app is usable end to end ([Project status](#project-status)). The three client SDKs shipped today as `0.1.0b1` / `0.1.0-beta.1`. The Docker image under the new name `ghcr.io/jmmana/askyourdata` appears with the next `v*` release; until then, build it from this repository ([quick start](#try-it-in-60-seconds)). The documentation in [`docs/`](docs/README.md) is written in Spanish.
+> **v0.1.0 is released; the SDKs are in beta.** The app is usable end to end ([Project status](#project-status)). The three client SDKs first shipped on 2026-12-10 as `0.1.0b1` / `0.1.0-beta.1`; the registries list the latest beta. The Docker image under the new name `ghcr.io/jmmana/askyourdata` appears with the next `v*` release; until then, build it from this repository ([quick start](#try-it-in-60-seconds)). The documentation in [`docs/`](docs/README.md) is written in Spanish.
 
 ## Why it exists
 
@@ -251,7 +251,7 @@ Your backend says on behalf of which user the question is asked (`id`, `role`, `
 <askyourdata-chat base-url="https://askyourdata.yourcompany.com" lang="en" theme="auto"></askyourdata-chat>
 ```
 
-**Official SDKs**, all three published today in beta, with the same version: `0.1.0b1` on PyPI and `0.1.0-beta.1` on npm and NuGet. Each example below was run against a local instance with a real API key. `datasource` is the id of the data source. Each README has more: install, errors, authentication and compatibility.
+**Official SDKs**, all three in beta and released together with the same version (the first betas, on 2026-12-10, were `0.1.0b1` on PyPI and `0.1.0-beta.1` on npm and NuGet). Each example below was run against a local instance with a real API key. `datasource` is the id of the data source. Each README has more: install, errors, authentication and compatibility.
 
 <table>
 <tr><th>Python <a href="sdks/python/README.md">(docs)</a></th></tr>

@@ -2,7 +2,7 @@
 
 Official .NET client for [AskYourData](https://github.com/jmmana/AskYourData), for your backend: chat, typed SSE streaming and session tokens for the embedded chat. No dependencies beyond the base class library.
 
-> **Beta.** `0.1.0-beta.1` is a prerelease: the API can change before `0.1.0`. Also available for [Python](https://pypi.org/project/askyourdata/) and [TypeScript](https://www.npmjs.com/package/@askyourdata/client). The page on nuget.org shows the shorter [`src/AskYourData/README.md`](src/AskYourData/README.md); this one is the full guide.
+> **Beta.** This is a prerelease: the API can change before `0.1.0`. Also available for [Python](https://pypi.org/project/askyourdata/) and [TypeScript](https://www.npmjs.com/package/@askyourdata/client). The page on nuget.org shows the shorter [`src/AskYourData/README.md`](src/AskYourData/README.md); this one is the full guide.
 
 ## Install
 
