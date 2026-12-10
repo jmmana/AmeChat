@@ -334,7 +334,7 @@ AskYourData está en **desarrollo activo**. La [v0.1.0](https://github.com/jmman
 | [**M3 · Listo para empresa**](https://github.com/jmmana/AskYourData/milestone/4) | Login y roles, auditoría, niveles de privacidad, API keys, chat embebible, SDKs | 3 abiertas: la épica de integración [#82](https://github.com/jmmana/AskYourData/issues/82), los SDKs [#90](https://github.com/jmmana/AskYourData/issues/90) y la guía de la app anfitriona [#91](https://github.com/jmmana/AskYourData/issues/91) |
 | [**M4 · Calidad medible**](https://github.com/jmmana/AskYourData/milestone/5) | Set de evaluación, observabilidad, pruebas multimotor, v1.0 | 2 abiertas: [#9](https://github.com/jmmana/AskYourData/issues/9) y la lista de verificación de v1.0.0 [#81](https://github.com/jmmana/AskYourData/issues/81) |
 
-**Lo que sigue:** la lista de verificación de v1.0.0 ([#81](https://github.com/jmmana/AskYourData/issues/81)), publicar la imagen del contenedor con el nombre nuevo en la próxima versión `v*`, actualizar sqlguardllm a 1.1.x ([#236](https://github.com/jmmana/AskYourData/issues/236)), la interfaz de los diagramas del modelo ([#227](https://github.com/jmmana/AskYourData/issues/227)) y la migración de la interfaz a WarUI ([#234](https://github.com/jmmana/AskYourData/issues/234)). El producto pasó de llamarse ChatWithData a AskYourData el 2026-12-09; las notas de migración están en el [CHANGELOG](CHANGELOG.md). Plan detallado en [docs/ROADMAP.md](docs/ROADMAP.md) y avance en vivo en el [tablero del proyecto](https://github.com/users/jmmana/projects/2).
+**Lo que sigue:** la lista de verificación de v1.0.0 ([#81](https://github.com/jmmana/AskYourData/issues/81)), publicar la imagen del contenedor con el nombre nuevo en la próxima versión `v*`, actualizar sqlguardllm a 1.1.x ([#236](https://github.com/jmmana/AskYourData/issues/236)), la interfaz de los diagramas del modelo ([#227](https://github.com/jmmana/AskYourData/issues/227)) y la migración de la interfaz a WarUI ([#234](https://github.com/jmmana/AskYourData/issues/234)). El producto cambió de nombre a AskYourData el 2026-12-09; las notas de migración están en el [CHANGELOG](CHANGELOG.md). Plan detallado en [docs/ROADMAP.md](docs/ROADMAP.md) y avance en vivo en el [tablero del proyecto](https://github.com/users/jmmana/projects/2).
 
 ### Pruebas
 
@@ -342,7 +342,7 @@ Ejecutadas en local el 2026-12-10 sobre este commit:
 
 | Suite | Resultado |
 |---|---|
-| Backend (`pytest`) | 1537 pasaron, 179 omitidas |
+| Backend (`pytest`) | 1537 pasaron, 179 omitidas (las pruebas multimotor, que necesitan servidores reales de PostgreSQL, MySQL y SQL Server) |
 | Frontend (`vitest`) | 183 pasaron |
 | Widget embebido (`vitest`) | 14 pasaron |
 

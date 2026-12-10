@@ -334,7 +334,7 @@ AskYourData is in **active development**. [v0.1.0](https://github.com/jmmana/Ask
 | [**M3 · Enterprise ready**](https://github.com/jmmana/AskYourData/milestone/4) | Login and roles, audit, privacy levels, API keys, embeddable chat, SDKs | 3 open: the integration epic [#82](https://github.com/jmmana/AskYourData/issues/82), the SDKs [#90](https://github.com/jmmana/AskYourData/issues/90), the host-app guide [#91](https://github.com/jmmana/AskYourData/issues/91) |
 | [**M4 · Measurable quality**](https://github.com/jmmana/AskYourData/milestone/5) | Evaluation set, observability, multi-engine tests, v1.0 | 2 open: [#9](https://github.com/jmmana/AskYourData/issues/9), the v1.0.0 checklist [#81](https://github.com/jmmana/AskYourData/issues/81) |
 
-**What is next:** the v1.0.0 checklist ([#81](https://github.com/jmmana/AskYourData/issues/81)), publishing the container image under the new name with the next `v*` release, upgrading sqlguardllm to 1.1.x ([#236](https://github.com/jmmana/AskYourData/issues/236)), the model diagrams interface ([#227](https://github.com/jmmana/AskYourData/issues/227)) and the interface migration to WarUI ([#234](https://github.com/jmmana/AskYourData/issues/234)). The product was renamed from ChatWithData to AskYourData on 2026-12-09; the migration notes are in the [CHANGELOG](CHANGELOG.md). Detailed plan: [docs/ROADMAP.md](docs/ROADMAP.md) and the [project board](https://github.com/users/jmmana/projects/2).
+**What is next:** the v1.0.0 checklist ([#81](https://github.com/jmmana/AskYourData/issues/81)), publishing the container image under the new name with the next `v*` release, upgrading sqlguardllm to 1.1.x ([#236](https://github.com/jmmana/AskYourData/issues/236)), the model diagrams interface ([#227](https://github.com/jmmana/AskYourData/issues/227)) and the interface migration to WarUI ([#234](https://github.com/jmmana/AskYourData/issues/234)). The product was renamed to AskYourData on 2026-12-09; the migration notes are in the [CHANGELOG](CHANGELOG.md). Detailed plan: [docs/ROADMAP.md](docs/ROADMAP.md) and the [project board](https://github.com/users/jmmana/projects/2).
 
 ### Tests
 
@@ -342,7 +342,7 @@ Run locally on 2026-12-10 against this commit:
 
 | Suite | Result |
 |---|---|
-| Backend (`pytest`) | 1537 passed, 179 skipped |
+| Backend (`pytest`) | 1537 passed, 179 skipped (the multi-engine tests, which need real PostgreSQL, MySQL and SQL Server servers) |
 | Frontend (`vitest`) | 183 passed |
 | Embedded widget (`vitest`) | 14 passed |
 
